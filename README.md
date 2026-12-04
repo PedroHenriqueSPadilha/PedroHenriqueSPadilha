@@ -1,6 +1,10 @@
 <img src="assets/cabecalho.svg" alt="Pedro Henrique, desenvolvedor full stack" width="100%">
 
-Oi, eu sou o Pedro, desenvolvedor full stack. No dia a dia trabalho com React, Next.js, Node.js, Python e PostgreSQL, e fora do trabalho gosto de fazer projeto pra aprender coisa nova na prática.
+Oi, eu sou o Pedro, desenvolvedor full stack.
+
+No trabalho, desenvolvo sistemas web de ponta a ponta: interfaces em React e Next.js, APIs em Python e Node.js, banco de dados PostgreSQL e deploy com Docker em servidores Linux.
+
+Fora dele, crio projetos pessoais para aprender na prática, como foguetes que aprendem a pousar com rede neural e uma roleta que escolhe o filme da noite. Se quiser conversar sobre código, fique à vontade para me chamar no LinkedIn.
 
 <a href="https://www.linkedin.com/in/pedro-henrique-souza-padilha-9a4597268/"><img src="assets/linkedin.svg" alt="LinkedIn" height="36"></a>
 
