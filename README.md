@@ -6,7 +6,7 @@ No trabalho, desenvolvo sistemas web de ponta a ponta: interfaces em React e Nex
 
 Fora dele, crio projetos pessoais para aprender na prática, como foguetes que aprendem a pousar com rede neural e uma roleta que escolhe o filme da noite. Se quiser conversar sobre código, fique à vontade para me chamar no LinkedIn.
 
-<a href="https://www.linkedin.com/in/pedro-henrique-souza-padilha-9a4597268/"><img src="assets/linkedin.svg" alt="LinkedIn" height="36"></a>
+<a href="https://www.linkedin.com/in/pedrohenriquespadilha/"><img src="assets/linkedin.svg" alt="LinkedIn" height="36"></a>
 
 ### Stack
 
