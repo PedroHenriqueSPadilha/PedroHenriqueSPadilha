@@ -8,6 +8,8 @@ Oi, eu sou o Pedro, desenvolvedor full stack. No dia a dia trabalho com React, N
 
 <img src="assets/stack.svg" alt="TypeScript, JavaScript, React, Next.js, Node.js, Python, FastAPI, PostgreSQL, Docker, Tailwind, Git e Linux">
 
+<img src="https://raw.githubusercontent.com/PedroHenriqueSPadilha/PedroHenriqueSPadilha/output/linguagens.svg" alt="Linguagens nos meus repositórios" width="100%">
+
 ### Projetos
 
 <table>

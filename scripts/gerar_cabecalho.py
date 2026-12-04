@@ -40,6 +40,7 @@ X0, Y_NOME, Y_FRASE = 64, 128, 180
 # Linux arredonda cada letra para pixel inteiro e o corte da digitação sai torto.
 TAM_NOME, TAM_FRASE = 58, 25
 
+DESTAQUE = "#F2683C"  # o laranja dos dois projetos
 DIGITA, APAGA = 0.065, 0.03  # segundos por caractere
 SEGURA, PAUSA = 2.2, 0.35
 
@@ -60,6 +61,44 @@ def fonte_embutida(chave: str, peso: int, texto: str) -> tuple[str, float]:
     fonte.flavor = "woff2"
     fonte.save(buf)
     return base64.b64encode(buf.getvalue()).decode(), avanco
+
+
+def foguete(x_pad: float, y_pad: float, ciclo: float = 7.0) -> str:
+    """Foguetinho descendo e pousando na plataforma, em loop (aceno ao Pouso Neural)."""
+    pouso, fim_espera, sumiu = 0.62, 0.86, 0.94
+    tempo = f'dur="{ciclo}s" repeatCount="indefinite"'
+    return f"""
+<g opacity="0.9">
+<line x1="{x_pad - 110}" y1="{y_pad + 4.5}" x2="{x_pad + 110}" y2="{y_pad + 4.5}" stroke="#1E1E1E"/>
+<rect x="{x_pad - 34}" y="{y_pad}" width="68" height="4" rx="2" fill="#2B2F36"/>
+<circle cx="{x_pad - 31}" cy="{y_pad - 3}" r="2.2" fill="{DESTAQUE}"><animate attributeName="opacity" values="1;0.25;1" dur="1.4s" repeatCount="indefinite"/></circle>
+<circle cx="{x_pad + 31}" cy="{y_pad - 3}" r="2.2" fill="{DESTAQUE}"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.4s" repeatCount="indefinite"/></circle>
+</g>
+<g fill="#8A93A6" opacity="0">
+<animate attributeName="opacity" {tempo} keyTimes="0;{pouso};{pouso + 0.05};{pouso + 0.16};1" values="0;0;0.35;0;0"/>
+<circle cx="{x_pad - 14}" cy="{y_pad - 2}" r="0"><animate attributeName="r" {tempo} keyTimes="0;{pouso};{pouso + 0.16};1" values="0;0;11;11"/></circle>
+<circle cx="{x_pad + 14}" cy="{y_pad - 2}" r="0"><animate attributeName="r" {tempo} keyTimes="0;{pouso};{pouso + 0.16};1" values="0;0;11;11"/></circle>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" {tempo} keyTimes="0;0.05;{fim_espera};{sumiu};1" values="0;1;1;0;0"/>
+<g>
+<animateTransform attributeName="transform" type="translate" {tempo} calcMode="spline" keyTimes="0;{pouso};1" values="{x_pad + 46} 6;{x_pad} {y_pad};{x_pad} {y_pad}" keySplines="0.12 0.6 0.3 1;0 0 1 1"/>
+<g>
+<animateTransform attributeName="transform" type="rotate" {tempo} calcMode="spline" keyTimes="0;0.5;1" values="18 0 -26;0 0 -26;0 0 -26" keySplines="0.3 0.6 0.4 1;0 0 1 1"/>
+<g transform="translate(0,-5)">
+<animate attributeName="opacity" {tempo} keyTimes="0;{pouso - 0.02};{pouso + 0.005};1" values="1;1;0;0"/>
+<g><animateTransform attributeName="transform" type="scale" values="1 1;0.85 1.3;1 0.9;0.9 1.15;1 1" dur="0.32s" repeatCount="indefinite"/>
+<path d="M-4.5,0 Q0,22 4.5,0 Z" fill="{DESTAQUE}"/><path d="M-2.2,0 Q0,10 2.2,0 Z" fill="#FFD9BF"/></g>
+</g>
+<path d="M-6,-8 L-11.5,0 M6,-8 L11.5,0" stroke="#8A93A6" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M-7,-20 L-13,-8 L-13,-3 L-7,-9 Z M7,-20 L13,-8 L13,-3 L7,-9 Z" fill="{DESTAQUE}"/>
+<rect x="-4" y="-9" width="8" height="4" rx="1" fill="#4A4F5A"/>
+<path d="M-7,-8 L-7,-33 Q-7,-46 0,-53 Q7,-46 7,-33 L7,-8 Z" fill="#E6E6E6"/>
+<circle cy="-32" r="3.2" fill="#0B0B0C" stroke="#8A93A6" stroke-width="1.2"/>
+</g>
+</g>
+</g>
+"""
 
 
 def linha_do_tempo():
@@ -142,7 +181,8 @@ def main() -> None:
 <text x="{X0}" y="{Y_NOME}" class="nome">{NOME}</text>
 <text x="{X0}" y="{Y_FRASE}" class="prompt">{PROMPT.replace(" ", "&#160;")}</text>
 {"".join(textos)}
-<rect y="{Y_FRASE - 21}" width="{passo * 0.55:.2f}" height="27" fill="#8A93A6">
+{foguete(860, 208)}
+<rect y="{Y_FRASE - 21}" width="{passo * 0.55:.2f}" height="27" fill="{DESTAQUE}">
 <animate attributeName="x" dur="{total:.2f}s" repeatCount="indefinite" calcMode="discrete" keyTimes="{chaves}" values="{vals}"/>
 <animate attributeName="opacity" dur="1.05s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.55" values="1;0"/>
 </rect>
